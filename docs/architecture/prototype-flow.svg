@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">CDMS prototype workflow</title>
+  <desc id="desc">The REST client uploads Excel rows to CDMS. The callback client in Vietful Mock sends product events to CDMS. CDMS writes Excel changes to the inventory service and reads current data to verify changes. CDMS reads saved snapshots directly from the change database without calling Vietful when local data is sufficient. Only new or changed product snapshots are written to the change database.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#354667"/>
+    </marker>
+    <marker id="return" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#09756e"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #1b2d4d; text-anchor: middle }
+      .group { font-size: 16px; font-weight: 700; letter-spacing: 1.8px; fill: #665d34 }
+      .box { fill: #efefff; stroke: #8476cf; stroke-width: 1.7 }
+      .name { font-size: 23px; font-weight: bold }
+      .note { font-size: 18px; fill: #4a5673 }
+      .label { font-size: 19px; font-weight: 600 }
+      .path { fill: none; stroke: #354667; stroke-width: 2.4; marker-end: url(#arrow); stroke-linejoin: round }
+      .response { fill: none; stroke: #09756e; stroke-width: 2.6; stroke-dasharray: 8 6; marker-end: url(#return) }
+      .icon { fill: none; stroke: #564ab3; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="white"/>
+  <rect x="22" y="22" width="730" height="676" rx="17" fill="#fffde4" stroke="#c5b750" stroke-width="2"/>
+  <text class="group" x="387" y="62">CHANGE DATA MANAGEMENT SERVICE</text>
+
+  <path d="M752 211v38 M752 337v39 M752 463v37 M752 548v38" stroke="#fffde4" stroke-width="3" fill="none"/>
+  <!-- Settings and the two independent entry points -->
+  <path class="box" d="M56 107H306V218C222 186 148 253 56 220Z"/>
+  <text class="name" x="181" y="146">Configuration</text>
+  <text class="note" x="181" y="177">Connections, schedules</text>
+  <path class="path" stroke-dasharray="4 6" d="M181 229V339Q181 351 193 351H263"/>
+
+  <rect class="box" x="860" y="79" width="394" height="101" rx="12"/>
+  <g class="icon" transform="translate(888 111)">
+    <path d="M0 16h8l6-13 9 30 6-17h8"/>
+  </g>
+  <text class="name" x="1080" y="119">Callback client</text>
+  <text class="note" x="1080" y="148">Vietful Mock dispatcher</text>
+  <path class="path" d="M860 130H408Q395 130 395 143V290"/>
+  <text class="label" x="577" y="113">POST product event</text>
+  <text class="note" x="577" y="158">CREATE · UPDATE · DEACTIVATE</text>
+
+  <rect class="box" x="860" y="207" width="394" height="101" rx="12"/>
+  <g class="icon" transform="translate(892 239)">
+    <path d="M0 0h22l8 8v28H0Z M21 0v9h9 M6 16h18 M6 23h18 M6 30h18 M15 16v14"/>
+  </g>
+  <text class="name" x="1080" y="247">REST client</text>
+  <text class="note" x="1080" y="276">Swagger UI or curl</text>
+  <path class="path" d="M860 258H560Q547 258 547 271V290"/>
+  <text class="label" x="699" y="241">Upload Excel file</text>
+
+  <!-- CDMS and its local database -->
+  <rect x="264" y="291" width="348" height="151" rx="14" fill="#e3e0ff" stroke="#6353bc" stroke-width="2.4"/>
+  <text x="438" y="334" font-size="31" font-weight="bold">CDMS</text>
+  <text x="438" y="371" font-size="20">Excel import · Webhook inbox</text>
+  <text x="438" y="403" font-size="20">Verification and recovery</text>
+  <path class="path" d="M331 442V489Q331 502 318 502H197Q184 502 184 515V550"/>
+  <text class="label" x="181" y="462">Store new or changed</text>
+  <text class="label" x="181" y="486">product snapshots</text>
+  <path class="box" d="M61 573V637C61 667 307 667 307 637V573Z"/>
+  <ellipse class="box" cx="184" cy="573" rx="123" ry="22"/>
+  <text class="name" x="184" y="620">Change database</text>
+  <text class="note" x="184" y="645">PostgreSQL</text>
+
+  <path d="M308 611H451Q465 611 465 597V443" fill="none" stroke="#09756e" stroke-width="3" marker-end="url(#return)"/>
+  <text class="label" x="381" y="560" style="fill:#09756e">Read snapshot</text>
+  <text class="note" x="381" y="587" style="fill:#09756e">No Vietful call</text>
+
+  <!-- Inventory writes, verification reads and the authoritative response -->
+  <rect class="box" x="949" y="361" width="305" height="261" rx="14"/>
+  <g class="icon" transform="translate(1101 406)">
+    <path d="M-23 0 0-12 23 0 0 12Z M-23 0v26L0 39l23-13V0 M0 12v27 M-12-6 12 6"/>
+  </g>
+  <text class="name" x="1101" y="487">Vietful Inventory</text>
+  <text class="name" x="1101" y="515">Service (Mock)</text>
+  <text class="note" x="1101" y="556">Source of product data</text>
+  <text class="note" x="1101" y="582">Mock PostgreSQL</text>
+
+  <path class="path" d="M612 385H948"/>
+  <text class="label" x="780" y="368">Create or update (POST / PUT)</text>
+  <path class="path" d="M566 442V497Q566 510 579 510H948"/>
+  <text class="label" x="757" y="491">GET to verify by partnerSKU</text>
+  <path class="response" d="M949 595H528Q515 595 515 582V443"/>
+  <text class="label" x="701" y="577" style="fill:#09756e">Current product data</text>
+</svg>

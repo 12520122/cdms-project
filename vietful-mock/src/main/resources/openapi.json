@@ -1,0 +1,729 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Vietful Inventory Mock",
+    "version": "1.0.0",
+    "description": "Dữ liệu thử nghiệm. Ghi trực tiếp vào mock sẽ bỏ qua CDMS."
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Kiểm tra service",
+        "responses": {
+          "200": {
+            "description": "Service đang chạy",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Vietful Mock Service is running"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Products": {
+      "get": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "Get product list",
+        "parameters": [
+          {
+            "name": "Keyword",
+            "in": "query",
+            "description": "Tìm theo SKU hoặc tên",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PartnerSKUs",
+            "in": "query",
+            "description": "Danh sách partnerSKU cách nhau bởi dấu phẩy",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "SKUs",
+            "in": "query",
+            "description": "Danh sách SKU cách nhau bởi dấu phẩy",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PageIndex",
+            "in": "query",
+            "description": "Trang bắt đầu từ 0",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "description": "Số Product mỗi trang",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Danh sách theo productId tăng dần",
+            "headers": {
+              "X-TransactionId": {
+                "description": "Mã truy vết của lần gọi API",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Product"
+                  }
+                },
+                "example": [
+                  {
+                    "productId": 1001,
+                    "partnerSKU": "P1001",
+                    "sku": "SKU1001",
+                    "productName": "Product A",
+                    "unitCode": "EA",
+                    "unitName": "Each",
+                    "categories": [
+                      {
+                        "categoryCode": "OTHER",
+                        "categoryName": "Other"
+                      }
+                    ],
+                    "productUnits": [
+                      {
+                        "unitCode": "EA",
+                        "unitName": "Each",
+                        "baseUnitQty": 1,
+                        "isBaseUnit": true
+                      }
+                    ],
+                    "isActive": true
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "description": "Tham số không hợp lệ"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "Create Products",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/components/schemas/CreateProduct"
+                }
+              },
+              "example": [
+                {
+                  "partnerSKU": "P-MOCK",
+                  "sku": "SKU-MOCK",
+                  "productName": "New product",
+                  "unitCode": "EA",
+                  "unitName": "Each",
+                  "categories": [
+                    {
+                      "categoryCode": "OTHER",
+                      "categoryName": "Other"
+                    }
+                  ],
+                  "productUnits": [
+                    {
+                      "unitCode": "EA",
+                      "unitName": "Each",
+                      "baseUnitQty": 1,
+                      "isBaseUnit": true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Mảng trống hoặc không hợp lệ",
+            "headers": {
+              "X-TransactionId": {
+                "description": "Mã truy vết của lần gọi API",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Kết quả tạo Product",
+            "headers": {
+              "X-TransactionId": {
+                "description": "Mã truy vết của lần gọi API",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "boolean"
+                      },
+                      "productId": {
+                        "type": "integer"
+                      },
+                      "sku": {
+                        "type": "string"
+                      },
+                      "partnerSKU": {
+                        "type": "string"
+                      },
+                      "errors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string"
+                            },
+                            "message": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "status": true,
+                    "productId": 1002,
+                    "sku": "SKU-MOCK",
+                    "partnerSKU": "P-MOCK"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "description": "Trả kết quả riêng cho từng phần tử. Kiểm tra status kể cả khi HTTP 200."
+      }
+    },
+    "/api/v1/Products/{key}": {
+      "get": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "Get product details",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "P1001",
+            "description": "partnerSKU"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product hiện tại",
+            "headers": {
+              "X-TransactionId": {
+                "description": "Mã truy vết của lần gọi API",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                },
+                "example": {
+                  "productId": 1001,
+                  "partnerSKU": "P1001",
+                  "sku": "SKU1001",
+                  "productName": "Product A",
+                  "unitCode": "EA",
+                  "unitName": "Each",
+                  "categories": [
+                    {
+                      "categoryCode": "OTHER",
+                      "categoryName": "Other"
+                    }
+                  ],
+                  "productUnits": [
+                    {
+                      "unitCode": "EA",
+                      "unitName": "Each",
+                      "baseUnitQty": 1,
+                      "isBaseUnit": true
+                    }
+                  ],
+                  "isActive": true
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Không tìm thấy partnerSKU",
+            "headers": {
+              "X-TransactionId": {
+                "description": "Mã truy vết của lần gọi API",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "Update Product",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1
+            },
+            "example": 1001,
+            "description": "Product ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProduct"
+              },
+              "example": {
+                "partnerSKU": "P1001",
+                "sku": "SKU1001",
+                "productName": "Product A",
+                "unitCode": "EA",
+                "unitName": "Each",
+                "categories": [
+                  {
+                    "categoryCode": "OTHER",
+                    "categoryName": "Other"
+                  }
+                ],
+                "productUnits": [
+                  {
+                    "unitCode": "EA",
+                    "unitName": "Each",
+                    "baseUnitQty": 1,
+                    "isBaseUnit": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Cập nhật thành công, không có body",
+            "headers": {
+              "X-TransactionId": {
+                "description": "Mã truy vết của lần gọi API",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ID hoặc partnerSKU không khớp",
+            "headers": {
+              "X-TransactionId": {
+                "description": "Mã truy vết của lần gọi API",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Products/{id}/activate": {
+      "put": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "Activate Product",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1
+            },
+            "example": 1001,
+            "description": "Product ID"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Cập nhật thành công, không có body",
+            "headers": {
+              "X-TransactionId": {
+                "description": "Mã truy vết của lần gọi API",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Không tìm thấy Product",
+            "headers": {
+              "X-TransactionId": {
+                "description": "Mã truy vết của lần gọi API",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Products/{id}/de-activate": {
+      "put": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "De-activate Product",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1
+            },
+            "example": 1001,
+            "description": "Product ID"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Cập nhật thành công, không có body",
+            "headers": {
+              "X-TransactionId": {
+                "description": "Mã truy vết của lần gọi API",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Không tìm thấy Product",
+            "headers": {
+              "X-TransactionId": {
+                "description": "Mã truy vết của lần gọi API",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/WebhookSubscribers": {
+      "post": {
+        "tags": [
+          "WebhookSubscribers"
+        ],
+        "summary": "Đăng ký nhận sự kiện Product",
+        "description": "Mock gửi POST JSON khi CREATE, UPDATE hoặc DEACTIVATE đã commit. Không gửi khi Activate, ghi thất bại hoặc trạng thái không đổi. Khởi động máy nhận trước. Chỉ cho phép các origin trong WEBHOOK_ALLOWED_ORIGINS. Đăng ký lại cùng URL không tạo thêm bản ghi.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "endpoint"
+                ],
+                "properties": {
+                  "endpoint": {
+                    "type": "string",
+                    "format": "uri",
+                    "maxLength": 1024,
+                    "example": "http://host.docker.internal:9090/events"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Đã đăng ký."
+          },
+          "400": {
+            "description": "URL không hợp lệ hoặc chưa được cho phép."
+          }
+        },
+        "callbacks": {
+          "productChanged": {
+            "{$request.body#/endpoint}": {
+              "post": {
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "eventId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "eventType": {
+                            "type": "string",
+                            "enum": [
+                              "CREATE",
+                              "UPDATE",
+                              "DEACTIVATE"
+                            ]
+                          },
+                          "product": {
+                            "$ref": "#/components/schemas/Product"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "200": {
+                    "description": "Máy nhận trả 2xx để xác nhận."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UpdateProduct": {
+        "type": "object",
+        "properties": {
+          "partnerSKU": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "productName": {
+            "type": "string"
+          },
+          "unitCode": {
+            "type": "string"
+          },
+          "unitName": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "categoryCode": {
+                  "type": "string"
+                },
+                "categoryName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "productUnits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "unitCode": {
+                  "type": "string"
+                },
+                "unitName": {
+                  "type": "string"
+                },
+                "baseUnitQty": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "isBaseUnit": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "partnerSKU"
+        ]
+      },
+      "Product": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "partnerSKU": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "productName": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      },
+      "CreateProduct": {
+        "type": "object",
+        "properties": {
+          "partnerSKU": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "productName": {
+            "type": "string"
+          },
+          "unitCode": {
+            "type": "string"
+          },
+          "unitName": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "categoryCode": {
+                  "type": "string"
+                },
+                "categoryName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "productUnits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "unitCode": {
+                  "type": "string"
+                },
+                "unitName": {
+                  "type": "string"
+                },
+                "baseUnitQty": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "isBaseUnit": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "partnerSKU",
+          "sku",
+          "productName",
+          "unitCode",
+          "unitName",
+          "categories",
+          "productUnits"
+        ]
+      }
+    }
+  }
+}

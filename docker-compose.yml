@@ -1,0 +1,106 @@
+services:
+
+  # ========================================
+  # VIETFUL POSTGRESQL
+  # ========================================
+  vietful-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${VIETFUL_DB_NAME}
+      POSTGRES_USER: ${VIETFUL_DB_USER}
+      POSTGRES_PASSWORD: ${VIETFUL_DB_PASSWORD}
+
+    ports:
+      - "${VIETFUL_DB_PORT}:5432"
+
+    volumes:
+      - vietful_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${VIETFUL_DB_USER} -d ${VIETFUL_DB_NAME}"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    mem_limit: 512m
+    cpus: 1.0
+
+  # ========================================
+  # VIETFUL MOCK SERVICE
+  # ========================================
+
+  vietful-mock:
+    build:
+      context: ./vietful-mock
+      dockerfile: dockerfile
+
+    restart: unless-stopped
+
+    depends_on:
+      vietful-db:
+        condition: service_healthy
+
+    environment:
+      DB_URL: jdbc:postgresql://vietful-db:5432/${VIETFUL_DB_NAME}
+      DB_USERNAME: ${VIETFUL_DB_USER}
+      DB_PASSWORD: ${VIETFUL_DB_PASSWORD}
+      WEBHOOK_ALLOWED_ORIGINS: ${WEBHOOK_ALLOWED_ORIGINS:-http://cdms:8080,http://host.docker.internal:9090}
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    ports:
+      - "8081:8080"
+
+    mem_limit: 768m
+    cpus: 1.0
+
+  # ========================================
+  # CDMS POSTGRESQL
+  # ========================================
+  cdms-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${CDMS_DB_NAME}
+      POSTGRES_USER: ${CDMS_DB_USER}
+      POSTGRES_PASSWORD: ${CDMS_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:${CDMS_DB_PORT}:5432"
+    volumes:
+      - cdms_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CDMS_DB_USER} -d ${CDMS_DB_NAME}"]
+      interval: 3s
+      retries: 10
+
+  # ========================================
+  # CDMS SERVICE
+  # ========================================
+  cdms:
+    build:
+      context: ./cdms
+    restart: unless-stopped
+    depends_on:
+      cdms-db:
+        condition: service_healthy
+      vietful-mock:
+        condition: service_started
+    environment:
+      DB_URL: jdbc:postgresql://cdms-db:5432/${CDMS_DB_NAME}
+      DB_USERNAME: ${CDMS_DB_USER}
+      DB_PASSWORD: ${CDMS_DB_PASSWORD}
+      VIETFUL_URL: http://vietful-mock:8080
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  vietful_data:
+  cdms_data:

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="590" viewBox="0 0 1290 590" role="img" aria-labelledby="title desc">
+<title id="title">CDMS PostgreSQL schema</title>
+<desc id="desc">Four tables. Primary keys appear in bold. There are no foreign keys between these tables.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#122f46" font-size="17">
+<g transform="translate(20 125)">
+<rect width="280" height="340" fill="#fff" stroke="#008dcd" stroke-width="2.5"/>
+<rect x="1" y="1" width="278" height="38" fill="#fffde1"/>
+<path d="M 0 40 H 280 M 0 70 H 280" stroke="#008dcd"/>
+<path d="M14 14h18v14H14z M14 20h18 M23 20v8" fill="none" stroke="#2088b9" stroke-width="1.6"/>
+<path d="M14 15h18" stroke="#2088b9" stroke-width="4"/>
+<text x="43" y="26" font-weight="bold" font-size="18">flyway_schema_history</text>
+<g transform="translate(0 40)"><title>installed_rank · integer · NOT NULL</title><rect x="2" y="1" width="276" height="28" fill="#f3f9fc"/><text x="12" y="21" font-weight="bold">installed_rank</text><text x="196" y="20" font-size="12" font-weight="bold" fill="#925600">PK</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">int</text></g>
+<g transform="translate(0 70)"><title>version · character varying</title><text x="12" y="21">version</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">varchar</text></g>
+<g transform="translate(0 100)"><title>description · character varying · NOT NULL</title><rect x="2" y="1" width="276" height="28" fill="#f3f9fc"/><text x="12" y="21">description</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">varchar</text></g>
+<g transform="translate(0 130)"><title>type · character varying · NOT NULL</title><text x="12" y="21">type</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">varchar</text></g>
+<g transform="translate(0 160)"><title>script · character varying · NOT NULL</title><rect x="2" y="1" width="276" height="28" fill="#f3f9fc"/><text x="12" y="21">script</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">varchar</text></g>
+<g transform="translate(0 190)"><title>checksum · integer</title><text x="12" y="21">checksum</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">int</text></g>
+<g transform="translate(0 220)"><title>installed_by · character varying · NOT NULL</title><rect x="2" y="1" width="276" height="28" fill="#f3f9fc"/><text x="12" y="21">installed_by</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">varchar</text></g>
+<g transform="translate(0 250)"><title>installed_on · timestamp without time zone · NOT NULL</title><text x="12" y="21">installed_on</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">timestamp</text></g>
+<g transform="translate(0 280)"><title>execution_time · integer · NOT NULL</title><rect x="2" y="1" width="276" height="28" fill="#f3f9fc"/><text x="12" y="21">execution_time</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">int</text></g>
+<g transform="translate(0 310)"><title>success · boolean · NOT NULL</title><text x="12" y="21">success</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">bool</text></g>
+</g>
+<g transform="translate(340 125)">
+<rect width="272" height="340" fill="#fff" stroke="#008dcd" stroke-width="2.5"/>
+<rect x="1" y="1" width="270" height="38" fill="#fffde1"/>
+<path d="M 0 40 H 272 M 0 70 H 272" stroke="#008dcd"/>
+<path d="M14 14h18v14H14z M14 20h18 M23 20v8" fill="none" stroke="#2088b9" stroke-width="1.6"/>
+<path d="M14 15h18" stroke="#2088b9" stroke-width="4"/>
+<text x="43" y="26" font-weight="bold" font-size="18">vietful_webhooks</text>
+<g transform="translate(0 40)"><title>id · bigint · NOT NULL</title><rect x="2" y="1" width="268" height="28" fill="#f3f9fc"/><text x="12" y="21" font-weight="bold">id</text><text x="188" y="20" font-size="12" font-weight="bold" fill="#925600">PK</text><text x="260" y="20" font-size="14" text-anchor="end" fill="#216993">bigint</text></g>
+<g transform="translate(0 70)"><title>event_id · uuid · NOT NULL</title><text x="12" y="21">event_id</text><text x="260" y="20" font-size="14" text-anchor="end" fill="#216993">uuid</text></g>
+<g transform="translate(0 100)"><title>event_type · text · NOT NULL</title><rect x="2" y="1" width="268" height="28" fill="#f3f9fc"/><text x="12" y="21">event_type</text><text x="260" y="20" font-size="14" text-anchor="end" fill="#216993">text</text></g>
+<g transform="translate(0 130)"><title>product_id · integer · NOT NULL</title><text x="12" y="21">product_id</text><text x="260" y="20" font-size="14" text-anchor="end" fill="#216993">int</text></g>
+<g transform="translate(0 160)"><title>partner_sku · text · NOT NULL</title><rect x="2" y="1" width="268" height="28" fill="#f3f9fc"/><text x="12" y="21">partner_sku</text><text x="260" y="20" font-size="14" text-anchor="end" fill="#216993">text</text></g>
+<g transform="translate(0 190)"><title>product · jsonb · NOT NULL</title><text x="12" y="21">product</text><text x="260" y="20" font-size="14" text-anchor="end" fill="#216993">jsonb</text></g>
+<g transform="translate(0 220)"><title>attempts · integer · NOT NULL</title><rect x="2" y="1" width="268" height="28" fill="#f3f9fc"/><text x="12" y="21">attempts</text><text x="260" y="20" font-size="14" text-anchor="end" fill="#216993">int</text></g>
+<g transform="translate(0 250)"><title>next_attempt · timestamp with time zone · NOT NULL</title><text x="12" y="21">next_attempt</text><text x="260" y="20" font-size="14" text-anchor="end" fill="#216993">timestamptz</text></g>
+<g transform="translate(0 280)"><title>received_at · timestamp with time zone · NOT NULL</title><rect x="2" y="1" width="268" height="28" fill="#f3f9fc"/><text x="12" y="21">received_at</text><text x="260" y="20" font-size="14" text-anchor="end" fill="#216993">timestamptz</text></g>
+<g transform="translate(0 310)"><title>processed_at · timestamp with time zone</title><text x="12" y="21">processed_at</text><text x="260" y="20" font-size="14" text-anchor="end" fill="#216993">timestamptz</text></g>
+</g>
+<g transform="translate(652 50)">
+<rect width="280" height="490" fill="#fff" stroke="#008dcd" stroke-width="2.5"/>
+<rect x="1" y="1" width="278" height="38" fill="#fffde1"/>
+<path d="M 0 40 H 280 M 0 70 H 280" stroke="#008dcd"/>
+<path d="M14 14h18v14H14z M14 20h18 M23 20v8" fill="none" stroke="#2088b9" stroke-width="1.6"/>
+<path d="M14 15h18" stroke="#2088b9" stroke-width="4"/>
+<text x="43" y="26" font-weight="bold" font-size="18">products</text>
+<g transform="translate(0 40)"><title>product_id · integer · NOT NULL</title><rect x="2" y="1" width="276" height="28" fill="#f3f9fc"/><text x="12" y="21" font-weight="bold">product_id</text><text x="196" y="20" font-size="12" font-weight="bold" fill="#925600">PK</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">int</text></g>
+<g transform="translate(0 70)"><title>sku · text · NOT NULL</title><text x="12" y="21">sku</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">text</text></g>
+<g transform="translate(0 100)"><title>payload_hash · character · NOT NULL</title><rect x="2" y="1" width="276" height="28" fill="#f3f9fc"/><text x="12" y="21">payload_hash</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">char</text></g>
+<g transform="translate(0 130)"><title>last_transaction_id · text</title><text x="12" y="21">last_transaction_id</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">text</text></g>
+<g transform="translate(0 160)"><title>created_at · timestamp with time zone · NOT NULL</title><rect x="2" y="1" width="276" height="28" fill="#f3f9fc"/><text x="12" y="21">created_at</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">timestamptz</text></g>
+<g transform="translate(0 190)"><title>updated_at · timestamp with time zone · NOT NULL</title><text x="12" y="21">updated_at</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">timestamptz</text></g>
+<g transform="translate(0 220)"><title>partner_sku · text · NOT NULL</title><rect x="2" y="1" width="276" height="28" fill="#f3f9fc"/><text x="12" y="21">partner_sku</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">text</text></g>
+<g transform="translate(0 250)"><title>product_name · text</title><text x="12" y="21">product_name</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">text</text></g>
+<g transform="translate(0 280)"><title>unit_code · text</title><rect x="2" y="1" width="276" height="28" fill="#f3f9fc"/><text x="12" y="21">unit_code</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">text</text></g>
+<g transform="translate(0 310)"><title>unit_name · text</title><text x="12" y="21">unit_name</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">text</text></g>
+<g transform="translate(0 340)"><title>is_active · boolean</title><rect x="2" y="1" width="276" height="28" fill="#f3f9fc"/><text x="12" y="21">is_active</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">bool</text></g>
+<g transform="translate(0 370)"><title>categories · jsonb</title><text x="12" y="21">categories</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">jsonb</text></g>
+<g transform="translate(0 400)"><title>product_units · jsonb</title><rect x="2" y="1" width="276" height="28" fill="#f3f9fc"/><text x="12" y="21">product_units</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">jsonb</text></g>
+<g transform="translate(0 430)"><title>additional_fields · jsonb · NOT NULL</title><text x="12" y="21">additional_fields</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">jsonb</text></g>
+<g transform="translate(0 460)"><title>revision · bigint · NOT NULL</title><rect x="2" y="1" width="276" height="28" fill="#f3f9fc"/><text x="12" y="21">revision</text><text x="268" y="20" font-size="14" text-anchor="end" fill="#216993">bigint</text></g>
+</g>
+<g transform="translate(972 35)">
+<rect width="298" height="520" fill="#fff" stroke="#008dcd" stroke-width="2.5"/>
+<rect x="1" y="1" width="296" height="38" fill="#fffde1"/>
+<path d="M 0 40 H 298 M 0 70 H 298" stroke="#008dcd"/>
+<path d="M14 14h18v14H14z M14 20h18 M23 20v8" fill="none" stroke="#2088b9" stroke-width="1.6"/>
+<path d="M14 15h18" stroke="#2088b9" stroke-width="4"/>
+<text x="43" y="26" font-weight="bold" font-size="18">sync_requests</text>
+<g transform="translate(0 40)"><title>request_id · bigint · NOT NULL</title><rect x="2" y="1" width="294" height="28" fill="#f3f9fc"/><text x="12" y="21" font-weight="bold">request_id</text><text x="214" y="20" font-size="12" font-weight="bold" fill="#925600">PK</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">bigint</text></g>
+<g transform="translate(0 70)"><title>idempotency_key · character varying · NOT NULL</title><text x="12" y="21">idempotency_key</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">varchar</text></g>
+<g transform="translate(0 100)"><title>product_id · integer</title><rect x="2" y="1" width="294" height="28" fill="#f3f9fc"/><text x="12" y="21">product_id</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">int</text></g>
+<g transform="translate(0 130)"><title>request_payload · jsonb · NOT NULL</title><text x="12" y="21">request_payload</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">jsonb</text></g>
+<g transform="translate(0 160)"><title>request_hash · character · NOT NULL</title><rect x="2" y="1" width="294" height="28" fill="#f3f9fc"/><text x="12" y="21">request_hash</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">char</text></g>
+<g transform="translate(0 190)"><title>partner_transaction_id · text</title><text x="12" y="21">partner_transaction_id</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">text</text></g>
+<g transform="translate(0 220)"><title>status · text · NOT NULL</title><rect x="2" y="1" width="294" height="28" fill="#f3f9fc"/><text x="12" y="21">status</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">text</text></g>
+<g transform="translate(0 250)"><title>response_payload · jsonb</title><text x="12" y="21">response_payload</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">jsonb</text></g>
+<g transform="translate(0 280)"><title>response_code · integer</title><rect x="2" y="1" width="294" height="28" fill="#f3f9fc"/><text x="12" y="21">response_code</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">int</text></g>
+<g transform="translate(0 310)"><title>error_message · text</title><text x="12" y="21">error_message</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">text</text></g>
+<g transform="translate(0 340)"><title>retry_count · integer · NOT NULL</title><rect x="2" y="1" width="294" height="28" fill="#f3f9fc"/><text x="12" y="21">retry_count</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">int</text></g>
+<g transform="translate(0 370)"><title>next_attempt · timestamp with time zone · NOT NULL</title><text x="12" y="21">next_attempt</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">timestamptz</text></g>
+<g transform="translate(0 400)"><title>created_at · timestamp with time zone · NOT NULL</title><rect x="2" y="1" width="294" height="28" fill="#f3f9fc"/><text x="12" y="21">created_at</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">timestamptz</text></g>
+<g transform="translate(0 430)"><title>updated_at · timestamp with time zone · NOT NULL</title><text x="12" y="21">updated_at</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">timestamptz</text></g>
+<g transform="translate(0 460)"><title>write_acknowledged · boolean · NOT NULL</title><rect x="2" y="1" width="294" height="28" fill="#f3f9fc"/><text x="12" y="21">write_acknowledged</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">bool</text></g>
+<g transform="translate(0 490)"><title>operation · text · NOT NULL</title><text x="12" y="21">operation</text><text x="286" y="20" font-size="14" text-anchor="end" fill="#216993">text</text></g>
+</g>
+</g>
+</svg>

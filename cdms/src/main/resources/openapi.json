@@ -1,0 +1,145 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "CDMS",
+    "version": "1.0.0",
+    "description": "Nhập Product từ Excel và xem kết quả từng dòng."
+  },
+  "paths": {
+    "/api/v1/products/import": {
+      "post": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "Nhập 1–50 Product từ Excel",
+        "description": "[Tải Excel mẫu 50 dòng](/products-50.xlsx). Giữ nguyên tiêu đề của một sheet. Bỏ trống productId để tạo mới, điền ID để cập nhật. Hai cột cuối chứa mảng JSON. File tối đa 1 MB. Kiểm tra toàn bộ file trước khi gửi từng dòng. Khi không có key, CDMS nhận diện lần gửi lại theo nội dung các dòng. Dùng key mới nếu muốn chạy lại như một lô mới.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Kết quả từng dòng, bao gồm cả dòng lỗi hoặc đang đối soát.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer"
+                    },
+                    "succeeded": {
+                      "type": "integer"
+                    },
+                    "pending": {
+                      "type": "integer"
+                    },
+                    "failed": {
+                      "type": "integer"
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "row": {
+                            "type": "integer"
+                          },
+                          "partnerSKU": {
+                            "type": "string"
+                          },
+                          "httpStatus": {
+                            "type": "integer"
+                          },
+                          "result": {
+                            "$ref": "#/components/schemas/SyncResult"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "File hoặc dữ liệu không hợp lệ."
+          },
+          "413": {
+            "description": "File vượt 1 MB."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Product": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "partnerSKU": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "productName": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      },
+      "SyncResult": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "status": {
+            "type": "string"
+          },
+          "product": {
+            "$ref": "#/components/schemas/Product"
+          }
+        }
+      }
+    }
+  }
+}
